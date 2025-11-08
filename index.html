@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech.Care – Patient Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Single‑page implementation of the Coalition Technologies FED Skills Test UI for Jessica Taylor." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <span class="brand-text">Tech.<strong>Care</strong></span>
+    </div>
+
+    <nav class="topnav" aria-label="Primary">
+      <button class="tab active" data-tab="overview" aria-selected="true">Overview</button>
+      <button class="tab" data-tab="patients" aria-selected="false">Patients</button>
+      <button class="tab" data-tab="schedule" aria-selected="false">Schedule</button>
+      <button class="tab" data-tab="message" aria-selected="false">Message</button>
+      <button class="tab" data-tab="transactions" aria-selected="false">Transactions</button>
+    </nav>
+
+    <div class="user">
+      <img id="doctorAvatar" src="" alt="Profile photo of the practitioner" class="avatar" />
+      <div class="user-meta">
+        <div class="user-name">Dr. Jose Simmons</div>
+        <div class="user-role">General Practitioner</div>
+      </div>
+      <button class="icon-btn" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main id="main" class="layout" role="main">
+    <!-- Left sidebar (kept minimal per instructions) -->
+    <aside class="sidebar" aria-label="Patients">
+      <h2 class="h6">Patients</h2>
+      <ul id="patientList" class="list">
+        <!-- Only show Jessica Taylor (others ignored by spec) -->
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <section class="content">
+      <h1 class="sr-only">Patient Dashboard</h1>
+
+      <!-- Diagnosis History + Vitals -->
+      <section class="grid two">
+        <article class="card col-span-2">
+          <div class="card-head">
+            <h2 class="h5">Diagnosis History</h2>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 class="h6">Blood Pressure</h3>
+              <span id="chartRange" class="muted">Last 6 months</span>
+            </div>
+            <canvas id="bpChart" aria-label="Blood pressure chart" role="img"></canvas>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend systolic">Systolic</span>
+              <span class="legend diastolic">Diastolic</span>
+            </div>
+          </div>
+
+          <div class="vitals">
+            <div class="vital">
+              <div class="vital-title">Respiratory Rate</div>
+              <div class="vital-value" id="respiratoryRate">--</div>
+              <div class="vital-status">Normal</div>
+            </div>
+            <div class="vital">
+              <div class="vital-title">Temperature</div>
+              <div class="vital-value" id="temperature">--</div>
+              <div class="vital-status">Normal</div>
+            </div>
+            <div class="vital">
+              <div class="vital-title">Heart Rate</div>
+              <div class="vital-value" id="heartRate">--</div>
+              <div class="vital-status" id="hrNote">Lower than Average</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Diagnostic List -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="h5">Diagnostic List</h2>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Diagnostic list" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Problem/Diagnosis</th>
+                <th scope="col">Description</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="diagnosticTable">
+              <tr><td colspan="3" class="muted">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Right panel -->
+    <aside class="profile" aria-label="Patient Profile">
+      <div class="card profile-card">
+        <img id="patientAvatar" class="avatar xl" src="" alt="Profile photo of Jessica Taylor" />
+        <h2 id="patientName" class="h5">Jessica Taylor</h2>
+
+        <dl class="info">
+          <div><dt>Date of Birth</dt><dd id="dob">—</dd></div>
+          <div><dt>Gender</dt><dd id="gender">—</dd></div>
+          <div><dt>Contact Info</dt><dd id="phone">—</dd></div>
+          <div><dt>Emergency Contacts</dt><dd id="emergency">—</dd></div>
+          <div><dt>Insurance Provider</dt><dd id="insurance">—</dd></div>
+        </dl>
+
+        <button class="primary" id="showAllBtn">Show All Information</button>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2 class="h6">Lab Results</h2></div>
+        <ul id="labResults" class="lab-list" aria-live="polite">
+          <li class="muted">Loading…</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Built for the Coalition Technologies FED Skills Test. This page shows data only for Jessica Taylor.</small>
+  </footer>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
